@@ -1,0 +1,297 @@
+{
+  "fps": 30,
+  "music": "music.wav",
+  "music_volume": 0.45,
+  "notes": "Dialogue placed tight (first line 500ms, 400ms gaps, 300ms in scene 3) so every scene fits its length; no line is trimmed. Scene 6 is 14s and the outro 19s because the dialogue is longer than 10s. Total 83s. Music 83s cheerful tune + SFX (bell=cow's neck bell, moo, pop, boing, slide_up).",
+  "output": "gorur-songe-interview.mp4",
+  "project": "gorur-songe-interview",
+  "segments": [
+    {
+      "dialogue": [
+        {
+          "duration_ms": 5040,
+          "file": "audio/s1a.mp3",
+          "speaker": "paltu",
+          "start_ms": 500
+        },
+        {
+          "duration_ms": 2640,
+          "file": "audio/s1b.mp3",
+          "speaker": "cow",
+          "start_ms": 5940
+        }
+      ],
+      "duration": 10,
+      "file": "scenes/s1.html",
+      "id": "s1",
+      "music_offset": 0,
+      "sfx": [
+        {
+          "file": "sfx/bell.wav",
+          "start_ms": 300
+        },
+        {
+          "file": "sfx/pop.wav",
+          "start_ms": 5940
+        }
+      ]
+    },
+    {
+      "dialogue": [
+        {
+          "duration_ms": 1600,
+          "file": "audio/s2a.mp3",
+          "speaker": "paltu",
+          "start_ms": 500
+        },
+        {
+          "duration_ms": 2720,
+          "file": "audio/s2b.mp3",
+          "speaker": "cow",
+          "start_ms": 2500
+        },
+        {
+          "duration_ms": 960,
+          "file": "audio/s2c.mp3",
+          "speaker": "paltu",
+          "start_ms": 5620
+        },
+        {
+          "duration_ms": 2080,
+          "file": "audio/s2d.mp3",
+          "speaker": "cow",
+          "start_ms": 6980
+        }
+      ],
+      "duration": 10,
+      "file": "scenes/s2.html",
+      "id": "s2",
+      "music_offset": 10,
+      "sfx": [
+        {
+          "file": "sfx/boing.wav",
+          "start_ms": 2500
+        },
+        {
+          "file": "sfx/pop.wav",
+          "start_ms": 6980
+        }
+      ]
+    },
+    {
+      "dialogue": [
+        {
+          "duration_ms": 2240,
+          "file": "audio/s3a.mp3",
+          "speaker": "paltu",
+          "start_ms": 500
+        },
+        {
+          "duration_ms": 3600,
+          "file": "audio/s3b.mp3",
+          "speaker": "cow",
+          "start_ms": 3040
+        },
+        {
+          "duration_ms": 2880,
+          "file": "audio/s3c.mp3",
+          "speaker": "paltu",
+          "start_ms": 6940
+        }
+      ],
+      "duration": 10,
+      "file": "scenes/s3.html",
+      "id": "s3",
+      "music_offset": 20,
+      "sfx": [
+        {
+          "file": "sfx/boing.wav",
+          "start_ms": 3040
+        },
+        {
+          "file": "sfx/pop.wav",
+          "start_ms": 6940
+        }
+      ]
+    },
+    {
+      "dialogue": [
+        {
+          "duration_ms": 1920,
+          "file": "audio/s4a.mp3",
+          "speaker": "cow",
+          "start_ms": 500
+        },
+        {
+          "duration_ms": 2560,
+          "file": "audio/s4b.mp3",
+          "speaker": "paltu",
+          "start_ms": 2820
+        },
+        {
+          "duration_ms": 2800,
+          "file": "audio/s4c.mp3",
+          "speaker": "cow",
+          "start_ms": 5780
+        }
+      ],
+      "duration": 10,
+      "file": "scenes/s4.html",
+      "id": "s4",
+      "music_offset": 30,
+      "sfx": [
+        {
+          "file": "sfx/moo.wav",
+          "start_ms": 500
+        },
+        {
+          "file": "sfx/boing.wav",
+          "start_ms": 5780
+        }
+      ]
+    },
+    {
+      "dialogue": [
+        {
+          "duration_ms": 2560,
+          "file": "audio/s5a.mp3",
+          "speaker": "paltu",
+          "start_ms": 500
+        },
+        {
+          "duration_ms": 2720,
+          "file": "audio/s5b.mp3",
+          "speaker": "cow",
+          "start_ms": 3460
+        },
+        {
+          "duration_ms": 2560,
+          "file": "audio/s5c.mp3",
+          "speaker": "paltu",
+          "start_ms": 6580
+        }
+      ],
+      "duration": 10,
+      "file": "scenes/s5.html",
+      "id": "s5",
+      "music_offset": 40,
+      "sfx": [
+        {
+          "file": "sfx/pop.wav",
+          "start_ms": 3460
+        },
+        {
+          "file": "sfx/slide_up.wav",
+          "start_ms": 6580
+        }
+      ]
+    },
+    {
+      "dialogue": [
+        {
+          "duration_ms": 3600,
+          "file": "audio/s6a.mp3",
+          "speaker": "cow",
+          "start_ms": 500
+        },
+        {
+          "duration_ms": 2560,
+          "file": "audio/s6b.mp3",
+          "speaker": "paltu",
+          "start_ms": 4500
+        },
+        {
+          "duration_ms": 1600,
+          "file": "audio/s6c.mp3",
+          "speaker": "cow",
+          "start_ms": 7460
+        },
+        {
+          "duration_ms": 3600,
+          "file": "audio/s6d.mp3",
+          "speaker": "paltu",
+          "start_ms": 9460
+        }
+      ],
+      "duration": 14,
+      "file": "scenes/s6.html",
+      "id": "s6",
+      "music_offset": 50,
+      "sfx": [
+        {
+          "file": "sfx/moo.wav",
+          "start_ms": 500
+        },
+        {
+          "file": "sfx/boing.wav",
+          "start_ms": 7460
+        },
+        {
+          "file": "sfx/slide_up.wav",
+          "start_ms": 9460
+        }
+      ]
+    },
+    {
+      "dialogue": [
+        {
+          "duration_ms": 3440,
+          "file": "audio/e1.mp3",
+          "speaker": "paltu",
+          "start_ms": 500
+        },
+        {
+          "duration_ms": 3920,
+          "file": "audio/e2.mp3",
+          "speaker": "cow",
+          "start_ms": 4340
+        },
+        {
+          "duration_ms": 2240,
+          "file": "audio/e3.mp3",
+          "speaker": "paltu",
+          "start_ms": 8660
+        },
+        {
+          "duration_ms": 3440,
+          "file": "audio/e4.mp3",
+          "speaker": "cow",
+          "start_ms": 11300
+        },
+        {
+          "duration_ms": 3520,
+          "file": "audio/e5.mp3",
+          "speaker": "both",
+          "start_ms": 15140
+        }
+      ],
+      "duration": 19,
+      "file": "scenes/ending.html",
+      "id": "ending",
+      "music_offset": 64,
+      "sfx": [
+        {
+          "file": "sfx/pop.wav",
+          "start_ms": 500
+        },
+        {
+          "file": "sfx/pop.wav",
+          "start_ms": 4340
+        },
+        {
+          "file": "sfx/pop.wav",
+          "start_ms": 8660
+        },
+        {
+          "file": "sfx/pop.wav",
+          "start_ms": 11300
+        },
+        {
+          "file": "sfx/slide_up.wav",
+          "start_ms": 15140
+        }
+      ]
+    }
+  ],
+  "title": "গরুর সঙ্গে ইন্টারভিউ — গরু যখন সাংবাদিক!"
+}
