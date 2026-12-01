@@ -1,0 +1,73 @@
+# Render a Crazy Moments video project on GitHub.
+# Triggered by:
+#   - workflow_dispatch with a `project` input (manual run), or
+#   - a push that changes any projects/<name>/scenes/*.html
+# It renders every scene HTML to frames with Playwright, builds each scene
+# segment with ffmpeg (frames + dialogue + music + SFX), joins the segments
+# with the concat filter, uploads the finished MP4 as a workflow artifact
+# and commits it back to the repo under projects/<name>/.
+# Project layout (see WORKFLOW.md):
+#   projects/<name>/BRIEF.md, build.json, audio/*.mp3, music.wav, sfx/*.wav
+#   projects/<name>/scenes/s1.html ... sN.html, ending.html
+name: Render project video
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project folder under projects/ (e.g. school-bhuter-bhoy)"
+        required: true
+        type: string
+  push:
+    paths:
+      - "projects/**/scenes/*.html"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg (if missing)
+        run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          ffmpeg -version | head -1
+      - name: Install Playwright + Chromium
+        run: |
+          pip install playwright
+          python -m playwright install chromium --with-deps
+      - name: Determine project
+        id: project
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            NAME="${{ inputs.project }}"
+          else
+            CHANGED=$(git log -1 --name-only --pretty=format: -- 'projects/*/scenes/*.html' | head -1)
+            NAME=$(echo "$CHANGED" | cut -d/ -f2)
+            echo "changed file: $CHANGED"
+          fi
+          [ -n "$NAME" ] || { echo "could not determine project"; exit 1; }
+          [ -d "projects/$NAME" ] || { echo "project folder projects/$NAME not found"; exit 1; }
+          [ -f "projects/$NAME/build.json" ] || { echo "projects/$NAME/build.json not found"; exit 1; }
+          echo "project: $NAME"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+      - name: Render frames
+        run: python tools/render_project.py "projects/${{ steps.project.outputs.name }}"
+      - name: Build video
+        id: build
+        run: python tools/build_project.py "projects/${{ steps.project.outputs.name }}"
+      - name: Upload video
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.project.outputs.name }}-video
+          path: ${{ steps.build.outputs.video }}
+          if-no-files-found: error
+      - name: Commit video back to repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "${{ steps.build.outputs.video }}"
+          git commit -m "Render ${{ steps.project.outputs.name }} [skip ci]" || echo "nothing to commit"
+          git push
